@@ -1,0 +1,51 @@
+Metadata-Version: 2.4
+Name: gym-validity-checker
+Version: 0.1.0
+Summary: Prototype RFID-based gym membership validator
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+
+# Gym Validity Checker
+
+Prototype RFID-enabled membership validation service for gym turnstiles. The focus is a pragmatic, testable foundation that can mature toward production hardware integrations.
+
+## Why Python
+
+- Rich hardware ecosystem and libraries for serial/RFID integration.
+- Strong async/threading support for IO-bound readers.
+- Rapid prototyping with dataclasses and typing for clarity.
+
+## Project Layout
+
+- `app/models`: Domain objects (`Membership`, `AccessDecision`).
+- `app/repositories`: Data access abstraction and in-memory stub.
+- `app/services`: Core business logic for deciding access.
+- `app/hardware`: Interfaces for RFID readers plus a mock stdin reader.
+- `app/main.py`: Bootstrap wiring the components together.
+- `tests`: Pytest-based unit coverage for critical decision paths.
+- `changelog`: Human-readable log of modifications.
+
+## Quick Start
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .[dev]
+python -m app.main
+```
+
+Scan fob UIDs via stdin (e.g. `04A1B2C3`). Blank line exits.
+
+## Testing
+
+```bash
+pytest
+```
+
+## Next Steps
+
+- Replace `MockRFIDReader` with a serial/NFC reader integration.
+- Persist memberships via a durable datastore.
+- Connect to a turnstile actuator output or access control API.
